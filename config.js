@@ -49,6 +49,7 @@ const SITE_CONFIG = {
   waDisplay:  "+54 11 3452-1808",           
   waTexto:    "Hola! Como estas? Me gustaria consultarte por tus productos!",
   waTextoProducto: "Hola! Como estas? Me gustaria consultarte por: *{nombre}*",
+  waTextoPedido:   "Hola! Como estas? Me gustaria hacer el siguiente pedido:", // primera línea del pedido del carrito
   ctaTitulo:  "Hacemos tu pedido a medida",
   ctaParrafo: "Cada creación es única y personalizada. Contanos qué estás buscando — sabores, ocasión, cantidad — y te respondemos a la brevedad con todos los detalles.",
   ctaBoton:   "Escribinos por WhatsApp"
