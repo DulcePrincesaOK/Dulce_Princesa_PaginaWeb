@@ -502,8 +502,8 @@
 <!-- TOAST -->
 <div class="admin-toast" id="admin-toast"></div>
 
-<script defer src="festividades.js?v=21.2"></script>
-<script defer src="script.js?v=21.2"></script>
+<script defer src="festividades.js?v=21.3"></script>
+<script defer src="script.js?v=21.3"></script>
 
 <!-- MODAL EDITAR PÁGINA (admin) -->
 <div class="admin-modal-overlay" id="edit-pagina-modal" onclick="cerrarModalEditarPagina(event)">
@@ -671,6 +671,21 @@
         <label>Texto de la cinta <span style="font-size:10px;color:var(--text-soft);text-transform:none;letter-spacing:0">(opcional)</span></label>
         <input type="text" id="ep-fest-texto" maxlength="80" oninput="actualizarPreviewFestividadEP(festividadElegidaEP())">
         <p style="margin:4px 0 0;font-size:11px;color:var(--text-soft)">Si lo dejás vacío se usa el texto sugerido. Se repite varias veces a lo largo de la cinta. Si tenés la cinta promocional activa, sus banners se muestran después.</p>
+      </div>
+      <div class="admin-field" id="ep-fest-img-wrap" style="display:none">
+        <label>Imagen de <span id="ep-fest-img-nombre" style="text-transform:none;letter-spacing:0"></span></label>
+        <p id="ep-fest-img-estado" style="font-size:11px;color:var(--text-soft);margin:0 0 8px"></p>
+        <label class="admin-foto-label" for="ep-fest-img-input">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Hacé clic para poner una imagen tuya</span>
+        </label>
+        <input type="file" id="ep-fest-img-input" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="cargarImagenFestividadEP(event)">
+        <p style="font-size:11px;color:var(--text-soft);margin:6px 0 0">Ideal un PNG con fondo transparente. Cada fecha guarda su propia imagen.</p>
+        <button type="button" id="ep-fest-original-btn" onclick="usarDibujoOriginalFestEP()" style="margin-top:8px;background:none;border:1px dashed var(--detalles);border-radius:2px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--text-soft)">↺ Volver al dibujo original</button>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="ep-fest-ver-img" style="width:auto" onchange="cambiarVisibilidadFestEP()"> Mostrar la imagen</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" id="ep-fest-ver-texto" style="width:auto" onchange="cambiarVisibilidadFestEP()"> Mostrar el título y la frase</label>
+        </div>
       </div>
       <div class="fest-preview" id="ep-fest-preview" style="display:none"></div>
     </div>

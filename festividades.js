@@ -40,6 +40,12 @@ const FESTIVIDADES = {
   }
 };
 
+// Opciones guardadas por fecha: { navidad: { img:'url', ocultarImg:true, ocultarTexto:true }, ... }
+function opcionesFestividad(k){
+  const todas = SITE_CONFIG._festividadOpciones || {};
+  return todas[k] || {};
+}
+
 function festividadActiva(){
   const k = SITE_CONFIG._festividad;
   return (k && FESTIVIDADES[k]) ? k : '';
@@ -68,14 +74,18 @@ function aplicarFestividad(){
   // Ilustración debajo de la portada
   const sec = document.getElementById('festividad-deco');
   if(sec){
-    if(k){
+    const o = k ? opcionesFestividad(k) : {};
+    const verImg = !o.ocultarImg, verTexto = !o.ocultarTexto;
+    if(k && (verImg || verTexto)){
       const f = FESTIVIDADES[k];
       const img = document.getElementById('festividad-img');
-      const src = `img/festividades/${k}.svg`;
+      const src = o.img ? cldUrl(o.img, CLD_LOGO) : `img/festividades/${k}.svg`;
       if(img.getAttribute('src') !== src) img.src = src;
       img.alt = f.titulo;
-      document.getElementById('festividad-titulo').textContent = f.titulo;
-      document.getElementById('festividad-frase').textContent = f.frase;
+      img.style.display = verImg ? '' : 'none';
+      const tit = document.getElementById('festividad-titulo'), fra = document.getElementById('festividad-frase');
+      tit.textContent = f.titulo; fra.textContent = f.frase;
+      tit.style.display = fra.style.display = verTexto ? '' : 'none';
       sec.style.display = '';
     } else {
       sec.style.display = 'none';
@@ -351,6 +361,76 @@ function cuadroMurcielagos(ctx, dt){
 }
 
 // ── ADMIN: pestaña "Fechas especiales" de ✏ Editar página ────────
+// Copia de trabajo de las opciones por fecha y fotos nuevas aún sin subir
+let festOpcEditando = {};
+let festImgPendiente = {};
+
+function prepararFestividadesEP(){
+  festOpcEditando = JSON.parse(JSON.stringify(SITE_CONFIG._festividadOpciones || {}));
+  festImgPendiente = {};
+  const input = document.getElementById('ep-fest-texto');
+  if(input) input.value = SITE_CONFIG._festividadTexto || '';
+  renderOpcionesFestividad(festividadActiva());
+}
+
+function opcEP(k){ return festOpcEditando[k] || (festOpcEditando[k] = {}); }
+
+// Imagen que se verá para la fecha k en el editor (nueva, propia o dibujo original)
+function srcImagenFestEP(k){
+  if(festImgPendiente[k]) return festImgPendiente[k];
+  const o = festOpcEditando[k] || {};
+  return o.img ? cldUrl(o.img, CLD_LOGO) : `img/festividades/${k}.svg`;
+}
+
+function cargarImagenFestividadEP(e){
+  const file = e.target.files[0];
+  e.target.value = '';
+  const k = festividadElegidaEP();
+  if(!file || !k) return;
+  comprimirImagenPNG(file, base64 => {
+    festImgPendiente[k] = base64;
+    opcEP(k).ocultarImg = false;
+    actualizarPreviewFestividadEP(k);
+  }, () => mostrarToastError('No se pudo leer la imagen. Probá con un JPG o PNG.'));
+}
+
+function usarDibujoOriginalFestEP(){
+  const k = festividadElegidaEP();
+  if(!k) return;
+  delete festImgPendiente[k];
+  delete opcEP(k).img;
+  actualizarPreviewFestividadEP(k);
+}
+
+function cambiarVisibilidadFestEP(){
+  const k = festividadElegidaEP();
+  if(!k) return;
+  const o = opcEP(k);
+  o.ocultarImg   = !document.getElementById('ep-fest-ver-img').checked;
+  o.ocultarTexto = !document.getElementById('ep-fest-ver-texto').checked;
+  actualizarPreviewFestividadEP(k);
+}
+
+// Al guardar: sube las fotos nuevas y devuelve las opciones limpias (solo lo que difiere del original)
+async function opcionesFestividadParaGuardar(){
+  const ks = Object.keys(festImgPendiente).filter(k => FESTIVIDADES[k]);
+  for(let i = 0; i < ks.length; i++){
+    mostrarToast(`Subiendo imagen de fecha especial ${i + 1} de ${ks.length}…`);
+    opcEP(ks[i]).img = await subirImagenCloudinary(festImgPendiente[ks[i]]);
+  }
+  festImgPendiente = {};
+  const limpio = {};
+  Object.keys(festOpcEditando).forEach(k => {
+    if(!FESTIVIDADES[k]) return;
+    const o = festOpcEditando[k], r = {};
+    if(o.img) r.img = o.img;
+    if(o.ocultarImg) r.ocultarImg = true;
+    if(o.ocultarTexto) r.ocultarTexto = true;
+    if(Object.keys(r).length) limpio[k] = r;
+  });
+  return limpio;
+}
+
 function renderOpcionesFestividad(seleccion){
   const cont = document.getElementById('ep-fest-opciones');
   if(!cont) return;
@@ -372,20 +452,36 @@ function elegirFestividadEP(k){
 function actualizarPreviewFestividadEP(k){
   const prev = document.getElementById('ep-fest-preview');
   const textoWrap = document.getElementById('ep-fest-texto-wrap');
+  const imgWrap = document.getElementById('ep-fest-img-wrap');
   const input = document.getElementById('ep-fest-texto');
   if(!prev) return;
   if(!k || !FESTIVIDADES[k]){
     prev.style.display = 'none';
     if(textoWrap) textoWrap.style.display = 'none';
+    if(imgWrap) imgWrap.style.display = 'none';
     return;
   }
   const f = FESTIVIDADES[k];
+  const o = festOpcEditando[k] || {};
+  const propia = !!(festImgPendiente[k] || o.img);
+  const verImg = !o.ocultarImg, verTexto = !o.ocultarTexto;
+  if(imgWrap){
+    imgWrap.style.display = '';
+    document.getElementById('ep-fest-img-nombre').textContent = f.nombre;
+    document.getElementById('ep-fest-img-estado').textContent = festImgPendiente[k]
+      ? 'Imagen nueva elegida: se sube al tocar «Guardar cambios».'
+      : (o.img ? 'Estás usando una imagen propia.' : 'Estás usando el dibujo original.');
+    document.getElementById('ep-fest-original-btn').style.display = propia ? '' : 'none';
+    document.getElementById('ep-fest-ver-img').checked = verImg;
+    document.getElementById('ep-fest-ver-texto').checked = verTexto;
+  }
+  const cinta = esc((input && input.value.trim()) || f.cinta);
   prev.style.display = '';
   prev.innerHTML = `
-    <div class="fest-prev-cinta" style="background:${f.fondo};color:${f.color}">${f.icono} ${esc((input && input.value.trim()) || f.cinta)} ✦ ${f.icono} ${esc((input && input.value.trim()) || f.cinta)}</div>
-    <img src="img/festividades/${k}.svg" alt="">
-    <div class="fest-prev-titulo">${esc(f.titulo)}</div>
-    <div class="fest-prev-frase">${esc(f.frase)}</div>`;
+    <div class="fest-prev-cinta" style="background:${f.fondo};color:${f.color}">${f.icono} ${cinta} ✦ ${f.icono} ${cinta}</div>
+    ${verImg ? `<img src="${esc(srcImagenFestEP(k))}" alt="">` : ''}
+    ${verTexto ? `<div class="fest-prev-titulo">${esc(f.titulo)}</div><div class="fest-prev-frase">${esc(f.frase)}</div>` : ''}
+    ${!verImg && !verTexto ? '<div class="fest-prev-frase" style="padding-top:1rem">Solo se muestran la cinta y el efecto animado</div>' : ''}`;
   if(textoWrap) textoWrap.style.display = '';
   if(input) input.placeholder = f.cinta;
 }

@@ -899,6 +899,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(Array.isArray(data.imagenesInicio)) SITE_CONFIG._imagenesInicio = data.imagenesInicio;
       SITE_CONFIG._festividad      = data.festividad || '';
       SITE_CONFIG._festividadTexto = data.festividadTexto || '';
+      SITE_CONFIG._festividadOpciones = data.festividadOpciones || {};
     }
   } catch(e) {}
 
@@ -2923,6 +2924,7 @@ async function cargarConfigEditable(){
       SITE_CONFIG._imagenesInicio = Array.isArray(data.imagenesInicio) ? data.imagenesInicio : [];
       SITE_CONFIG._festividad      = data.festividad || '';
       SITE_CONFIG._festividadTexto = data.festividadTexto || '';
+      SITE_CONFIG._festividadOpciones = data.festividadOpciones || {};
       return data;
     }
   } catch(err){
@@ -3016,9 +3018,7 @@ function abrirModalEditarPagina(){
   renderListaVideosEP();
 
   // Fechas especiales
-  const festTexto = document.getElementById('ep-fest-texto');
-  if(festTexto) festTexto.value = C._festividadTexto || '';
-  if(typeof renderOpcionesFestividad === 'function') renderOpcionesFestividad(festividadActiva());
+  if(typeof prepararFestividadesEP === 'function') prepararFestividadesEP();
 
   // Mostrar tab inicial
   cambiarTabEP('hero');
@@ -3168,6 +3168,7 @@ async function guardarEditarPagina(){
     if(typeof festividadElegidaEP === 'function'){
       C._festividad = festividadElegidaEP();
       C._festividadTexto = (document.getElementById('ep-fest-texto').value || '').trim();
+      C._festividadOpciones = await opcionesFestividadParaGuardar();
     }
 
     // ── 3) Persistir en Firebase ──────────────────────────
@@ -3187,7 +3188,8 @@ async function guardarEditarPagina(){
       videosInicio: C._videosInicio || [],
       imagenesInicio: C._imagenesInicio || [],
       festividad:      C._festividad || '',
-      festividadTexto: C._festividadTexto || ''
+      festividadTexto: C._festividadTexto || '',
+      festividadOpciones: C._festividadOpciones || {}
     };
     await CONFIG_REF.set(data);
     // Invalidar caché de otros dispositivos
