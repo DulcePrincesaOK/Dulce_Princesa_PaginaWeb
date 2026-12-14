@@ -42,7 +42,7 @@
      ═══════════════════════════════════════ -->
 <script defer src="config.js"></script>
 
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=21.2">
 
 <link rel="icon" href="img/favicon.png" type="image/png">
 
@@ -167,6 +167,13 @@
     </div>
   </div>
 </div>
+
+<!-- FECHA ESPECIAL: ilustración festiva (solo se ve si hay una fecha activa) -->
+<section class="festividad-deco" id="festividad-deco" style="display:none" aria-label="Fecha especial">
+  <img id="festividad-img" src="" alt="" width="480" height="300" loading="lazy">
+  <h2 class="festividad-titulo" id="festividad-titulo"></h2>
+  <p class="festividad-frase" id="festividad-frase"></p>
+</section>
 
 <!-- VIDEOS: entre el título principal y Nosotros (solo se ve si hay videos en esta posición) -->
 <section class="videos-section" id="videos-hero" data-pos="hero" style="display:none">
@@ -495,7 +502,8 @@
 <!-- TOAST -->
 <div class="admin-toast" id="admin-toast"></div>
 
-<script defer src="script.js?v=21"></script>
+<script defer src="festividades.js?v=21.2"></script>
+<script defer src="script.js?v=21.2"></script>
 
 <!-- MODAL EDITAR PÁGINA (admin) -->
 <div class="admin-modal-overlay" id="edit-pagina-modal" onclick="cerrarModalEditarPagina(event)">
@@ -505,11 +513,12 @@
     <p class="a-subtitle">Los cambios se aplican al instante en toda la página</p>
 
     <!-- TABS -->
-    <div class="ep-tabs" style="display:flex;gap:8px;margin:1.2rem 0 1.6rem;border-bottom:1px solid var(--detalles);padding-bottom:0">
+    <div class="ep-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0 1.6rem;border-bottom:1px solid var(--detalles);padding-bottom:0">
       <button class="ep-tab active" data-tab="hero" onclick="cambiarTabEP('hero')">Inicio</button>
       <button class="ep-tab" data-tab="nosotros" onclick="cambiarTabEP('nosotros')">Nosotros</button>
       <button class="ep-tab" data-tab="contacto" onclick="cambiarTabEP('contacto')">Contacto</button>
       <button class="ep-tab" data-tab="videos" onclick="cambiarTabEP('videos')">Videos e imágenes</button>
+      <button class="ep-tab" data-tab="fiestas" onclick="cambiarTabEP('fiestas')">Fechas especiales</button>
     </div>
 
     <!-- TAB: INICIO / HERO -->
@@ -649,6 +658,21 @@
         <label>Stat 2 — Descripción</label>
         <input type="text" id="ep-stat2-label" placeholder="Ej: Tendencias actuales">
       </div>
+    </div>
+
+    <!-- TAB: FECHAS ESPECIALES -->
+    <div class="ep-panel" id="ep-panel-fiestas" style="display:none">
+      <div class="admin-field">
+        <label>Fecha especial activa</label>
+        <p style="font-size:11px;color:var(--text-soft);margin:0 0 10px">Elegí una y tocá «Guardar cambios»: se activan una cinta con el mensaje, un efecto animado suave en toda la página y una ilustración debajo de la portada. Para volver a la página normal, elegí «Ninguna».</p>
+        <div class="fest-opciones" id="ep-fest-opciones"></div>
+      </div>
+      <div class="admin-field" id="ep-fest-texto-wrap" style="display:none">
+        <label>Texto de la cinta <span style="font-size:10px;color:var(--text-soft);text-transform:none;letter-spacing:0">(opcional)</span></label>
+        <input type="text" id="ep-fest-texto" maxlength="80" oninput="actualizarPreviewFestividadEP(festividadElegidaEP())">
+        <p style="margin:4px 0 0;font-size:11px;color:var(--text-soft)">Si lo dejás vacío se usa el texto sugerido. Se repite varias veces a lo largo de la cinta. Si tenés la cinta promocional activa, sus banners se muestran después.</p>
+      </div>
+      <div class="fest-preview" id="ep-fest-preview" style="display:none"></div>
     </div>
 
     <!-- TAB: CONTACTO -->

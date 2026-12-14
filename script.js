@@ -256,6 +256,9 @@ function applyConfig() {
   // ── VIDEOS ───────────────────────────────────────────
   renderVideosInicio();
 
+  // ── FECHA ESPECIAL (festividades.js) ─────────────────
+  if(typeof aplicarFestividad === 'function') aplicarFestividad();
+
   // ── PRODUCTOS ────────────────────────────────────────
   document.getElementById('productos-label').textContent = C.productos.label;
   document.getElementById('productos-titulo').textContent = C.productos.titulo;
@@ -700,6 +703,16 @@ const CLD_MODAL = (window.innerWidth || 1000) <= 760 ? 'f_auto,q_auto,c_limit,w_
 const CLD_THUMB = 'f_auto,q_auto,c_fill,w_160,h_160';
 const CLD_LOGO  = 'f_auto,q_auto,c_limit,w_800';
 
+// Explica en castellano por qué falló Firebase (antes siempre decía "revisá la conexión")
+function motivoError(err){
+  const code = err && err.code ? String(err.code) : '';
+  if(code.includes('permission-denied')) return 'Sin permiso para guardar: revisá que las reglas de Firestore estén publicadas y que tu UID esté en la lista de administradores.';
+  if(code.includes('unauthenticated')) return 'La sesión se cerró. Volvé a ingresar.';
+  if(code.includes('unavailable')) return 'Sin conexión con Firebase. Revisá internet y recargá la página.';
+  if(code.includes('resource-exhausted')) return 'Se alcanzó el límite diario del plan gratuito de Firebase. Probá mañana.';
+  return (err && err.message) ? err.message : 'Revisá la conexión y recargá la página.';
+}
+
 // Escapa texto para insertarlo en HTML
 function esc(s){
   return String(s == null ? '' : s)
@@ -884,6 +897,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(data.navLogoImg)    SITE_CONFIG._navLogoImg     = data.navLogoImg;
       if(Array.isArray(data.videosInicio)) SITE_CONFIG._videosInicio = data.videosInicio;
       if(Array.isArray(data.imagenesInicio)) SITE_CONFIG._imagenesInicio = data.imagenesInicio;
+      SITE_CONFIG._festividad      = data.festividad || '';
+      SITE_CONFIG._festividadTexto = data.festividadTexto || '';
     }
   } catch(e) {}
 
@@ -2032,7 +2047,7 @@ async function eliminarProducto(p){
     mostrarToast('Producto eliminado ✓');
   } catch(err) {
     console.error('Error eliminando producto:', err);
-    mostrarToastError('⚠ Error al eliminar. Revisá la conexión y recargá la página.', 7000);
+    mostrarToastError('⚠ Error al eliminar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
@@ -2083,7 +2098,7 @@ document.querySelectorAll(`.producto-card[data-prod-id="${p.id}"]`).forEach(c =>
     mostrarToast(ahoraOculto ? 'Producto ocultado ✓' : 'Producto visible ✓');
   } catch(err) {
     console.error('Error guardando visibilidad:', err);
-    mostrarToastError('⚠ Error al guardar. Revisá la conexión y recargá la página.', 7000);
+    mostrarToastError('⚠ Error al guardar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
@@ -2542,7 +2557,7 @@ async function guardarReorden(){
     mostrarToast('Orden guardado ✓');
   } catch(err) {
     console.error('Error guardando orden:', err);
-    mostrarToastError('⚠ Error al guardar. Revisá la conexión y recargá la página.', 7000);
+    mostrarToastError('⚠ Error al guardar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
@@ -2786,7 +2801,7 @@ async function guardarCategorias(){
     mostrarToast('Categorías actualizadas ✓');
   } catch(err) {
     console.error('Error guardando categorías:', err);
-    mostrarToastError('⚠ Error al guardar. Revisá la conexión y recargá la página.', 7000);
+    mostrarToastError('⚠ Error al guardar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
@@ -2841,7 +2856,7 @@ Esta acción no se puede deshacer.` : '');
     mostrarToast('Categoría eliminada ✓');
   } catch(err) {
     console.error('Error eliminando categoría:', err);
-    mostrarToastError('⚠ Error al eliminar. Revisá la conexión y recargá la página.', 7000);
+    mostrarToastError('⚠ Error al eliminar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
@@ -2906,6 +2921,8 @@ async function cargarConfigEditable(){
       if(data.navLogoImg)       SITE_CONFIG._navLogoImg      = data.navLogoImg;
       SITE_CONFIG._videosInicio = Array.isArray(data.videosInicio) ? data.videosInicio : [];
       SITE_CONFIG._imagenesInicio = Array.isArray(data.imagenesInicio) ? data.imagenesInicio : [];
+      SITE_CONFIG._festividad      = data.festividad || '';
+      SITE_CONFIG._festividadTexto = data.festividadTexto || '';
       return data;
     }
   } catch(err){
@@ -2997,6 +3014,11 @@ function abrirModalEditarPagina(){
   videosEditando = normalizarVideos(C._videosInicio);
   imagenesEditando = normalizarImagenes(C._imagenesInicio);
   renderListaVideosEP();
+
+  // Fechas especiales
+  const festTexto = document.getElementById('ep-fest-texto');
+  if(festTexto) festTexto.value = C._festividadTexto || '';
+  if(typeof renderOpcionesFestividad === 'function') renderOpcionesFestividad(festividadActiva());
 
   // Mostrar tab inicial
   cambiarTabEP('hero');
@@ -3143,6 +3165,10 @@ async function guardarEditarPagina(){
     if(subidas.nav)      C._navLogoImg  = subidas.nav;
     C._videosInicio = videosFinal;
     C._imagenesInicio = imagenesFinal;
+    if(typeof festividadElegidaEP === 'function'){
+      C._festividad = festividadElegidaEP();
+      C._festividadTexto = (document.getElementById('ep-fest-texto').value || '').trim();
+    }
 
     // ── 3) Persistir en Firebase ──────────────────────────
     mostrarToast('Guardando…');
@@ -3159,7 +3185,9 @@ async function guardarEditarPagina(){
       heroLogoImg:  C._heroLogoImg || null,
       navLogoImg:   C._navLogoImg  || null,
       videosInicio: C._videosInicio || [],
-      imagenesInicio: C._imagenesInicio || []
+      imagenesInicio: C._imagenesInicio || [],
+      festividad:      C._festividad || '',
+      festividadTexto: C._festividadTexto || ''
     };
     await CONFIG_REF.set(data);
     // Invalidar caché de otros dispositivos
@@ -4874,7 +4902,12 @@ function renderMarqueePublico(){
     .filter(b => b.visible !== false)
     .sort((a,b) => (a.orden||0) - (b.orden||0));
 
-  if(!marqueeConfig.activo || visibles.length === 0){
+  // Fecha especial: su mensaje repetido va primero, después los banners propios
+  const festivos = (typeof bannersFestivos === 'function') ? bannersFestivos() : [];
+  const propios  = marqueeConfig.activo ? visibles : [];
+  const todos    = [...festivos, ...propios];
+
+  if(todos.length === 0){
     if(wrap) wrap.style.display = 'none';
     document.body.classList.remove('marquee-active');
     posicionarNavYMarquee();
@@ -4882,7 +4915,7 @@ function renderMarqueePublico(){
   }
 
   // Generamos el HTML una sola vez
-  const itemsHTML = visibles.map(renderMarqueeItemHTML).join('');
+  const itemsHTML = todos.map(renderMarqueeItemHTML).join('');
   
   // Inyectamos 3 bloques para garantizar el loop infinito sin saltos
   track.innerHTML = `
@@ -4894,8 +4927,9 @@ function renderMarqueePublico(){
   // Aplicamos estilos
   wrap.style.display = 'flex';
   wrap.style.height = marqueeConfig.altura + 'px';
-  wrap.style.background = marqueeConfig.fondo;
-  track.style.setProperty('--marquee-duration', marqueeConfig.velocidad + 's');
+  wrap.style.background = (festivos.length && fondoCintaFestiva()) || marqueeConfig.fondo;
+  // Con muchos ítems la cinta se alarga: se estira el tiempo para que no corra más rápido
+  track.style.setProperty('--marquee-duration', Math.max(marqueeConfig.velocidad || 30, todos.length * 5) + 's');
   document.body.classList.add('marquee-active');
   posicionarNavYMarquee();
 }
@@ -5214,7 +5248,7 @@ async function guardarMarqueeConfig(){
     mostrarToast('Cinta promocional guardada ✓');
   } catch(err){
     console.error('Error guardando cinta promocional:', err);
-    mostrarToastError('⚠ Error al guardar. Revisá la conexión.', 7000);
+    mostrarToastError('⚠ Error al guardar.<br>' + esc(motivoError(err)), 10000);
   }
 }
 
