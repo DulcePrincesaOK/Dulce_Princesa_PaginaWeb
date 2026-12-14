@@ -2315,3 +2315,18 @@ body.arrastrando-admin,body.arrastrando-admin *{cursor:grabbing !important;user-
 .fest-prev-cinta{font-size:12px;font-weight:600;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fest-prev-titulo{font-family:var(--font-titulo-pagina),serif;font-size:34px;color:var(--principal);line-height:1.1}
 .fest-prev-frase{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-top:4px}
+
+/* ════════ CELULAR: sin zoom al cargar + logo centrado ════════ */
+/* Nada puede ensanchar la página: si algo sobresale (p. ej. una animación
+   de entrada lateral), el celular achicaba todo como si hubiera zoom y la
+   barra inferior quedaba cortada. "clip" recorta sin crear scroll. */
+html, body{ overflow-x: hidden; }
+@supports (overflow: clip){ html, body{ overflow-x: clip; } }
+@media (max-width: 768px){
+  /* En celular las entradas laterales suben en vez de venir del costado */
+  .reveal-left, .reveal-right{ transform: translateY(36px); }
+
+  /* Logo y nombre centrados en el nav (la hamburguesa queda a la izquierda) */
+  .nav-inner{ position: relative; }
+  .nav-logo{ position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0 !important; }
+}
