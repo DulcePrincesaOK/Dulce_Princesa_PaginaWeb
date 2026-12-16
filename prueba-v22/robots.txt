@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/sitemap.xml

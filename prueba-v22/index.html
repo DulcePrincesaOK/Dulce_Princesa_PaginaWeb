@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Princesa · Repostería Artesanal · Paso del Rey</title>
+<meta name="description" content="Tortas, meriendas y postres artesanales elaborados con amor. Pedidos personalizados. Paso del Rey.">
+<link rel="canonical" href="https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dulce Princesa">
+<meta property="og:title" content="Dulce Princesa · Repostería Artesanal">
+<meta property="og:description" content="Tortas, meriendas y postres artesanales elaborados con amor. Pedidos personalizados. Paso del Rey.">
+<meta property="og:image" content="https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/img/logo.png">
+<meta property="og:url" content="https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dulce Princesa · Repostería Artesanal">
+<meta name="twitter:description" content="Tortas, meriendas y postres artesanales elaborados con amor. Pedidos personalizados. Paso del Rey.">
+<meta name="twitter:image" content="https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/img/logo.png">
+<meta name="theme-color" content="#F7FCFD">
+<meta name="generator" content="LUCANSOFT CMS 22.0.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Dulce Princesa","description":"Tortas, meriendas y postres artesanales elaborados con amor. Pedidos personalizados. Paso del Rey.","url":"https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/","image":"https://dulceprincesaok.github.io/Dulce_Princesa_PaginaWeb/img/logo.png","telephone":"+54 11 3452-1808","address":{"@type":"PostalAddress","addressLocality":"Paso del Rey","addressRegion":"Buenos Aires","addressCountry":"AR"},"sameAs":["https://instagram.com/dulce.princesa.ok"]}</script>
+<!-- Preconnect: resuelve DNS/TLS antes de pedir los recursos -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://res.cloudinary.com">
+<!-- Fuentes: la URL sale de config.js (tipografia) al compilar -->
+<link id="gfonts" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=EB+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Pinyon+Script:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png" type="image/png">
+  <script type="module" crossorigin src="./assets/index-xmGoTFGT.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/firebase-gGrxKeOG.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DbZOJaZX.css">
+</head>
+<body>
+<a class="saltar-al-contenido" href="#productos">Saltar a los productos</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <!-- Hamburger (solo mobile) -->
+    <button type="button" class="nav-hamburger" id="nav-hamburger" data-accion="toggleMobileMenu" title="Menú" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="nav-logo" id="nav-logo" href="#hero" data-accion="scrollToSection" data-arg="hero" aria-label="Ir al inicio">Dulce <span>Princesa</span></a>
+    <ul class="nav-links" aria-label="Secciones">
+      <li><a href="#nosotros" data-accion="scrollToSection" data-arg="nosotros">Nosotros</a></li>
+      <li class="nav-has-dropdown" id="nav-productos-li">
+        <a href="#productos" data-accion="scrollToSection" data-arg="productos" class="nav-productos-link" aria-haspopup="true">
+          Productos
+          <svg class="nav-dropdown-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <!-- Bridge invisible que evita que el dropdown se cierre al pasar el mouse -->
+        <div class="nav-dropdown-bridge" id="nav-dropdown-bridge" aria-hidden="true"></div>
+        <div class="nav-dropdown" id="nav-dropdown-desktop">
+          <div class="nav-dropdown-header">
+            <span class="nav-dropdown-header-label">Categorías</span>
+            <div class="nav-dropdown-header-line"></div>
+          </div>
+          <div class="nav-dropdown-inner" id="nav-dropdown-cats">
+            <!-- Categorías cargadas por JS -->
+          </div>
+          <div class="nav-dropdown-footer">
+            <a class="nav-dropdown-footer-link" href="#productos" data-accion="irATodosLosProductos">
+              Ver todos los productos
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li><a href="#contacto" data-accion="scrollToSection" data-arg="contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-social">
+      <button type="button" class="nav-search-btn" data-accion="abrirBuscador" title="Buscar productos" aria-label="Buscar productos">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+        <span>Buscar</span>
+      </button>
+      <button type="button" class="nav-icon nav-icon-carrito" data-accion="toggleCarrito" title="Ver carrito" aria-label="Ver carrito">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="cart-count" class="cart-count" aria-live="polite">0</span>
+      </button>
+      <a class="nav-icon" id="nav-ig-link" href="#" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a class="nav-icon" id="nav-wa-link" href="#" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="var(--principal)" stroke="none">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- CINTA PROMOCIONAL (marquee) -->
+<div class="marquee-wrap" id="marquee-wrap" style="display:none" role="region" aria-label="Promociones">
+  <div class="marquee-track" id="marquee-track">
+    <div class="marquee-content" id="marquee-content-a"></div>
+    <div class="marquee-content" id="marquee-content-b" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" data-accion="closeMobileMenu"></div>
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menú">
+  <div class="mobile-menu-header">
+    <span class="mobile-menu-title">Categorías</span>
+    <button type="button" class="mobile-menu-close" data-accion="closeMobileMenu" aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="mobile-menu-cats" id="mobile-menu-cats">
+    <!-- Cargado por JS -->
+  </div>
+  <div class="mobile-menu-footer">
+    <a href="#nosotros" data-accion="menuIrASeccion" data-arg="nosotros">Nosotros</a>
+    <a href="#contacto" data-accion="menuIrASeccion" data-arg="contacto">Contacto</a>
+  </div>
+</div>
+
+<main id="contenido">
+<!-- HERO -->
+<header id="hero" class="hero-host">
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-circle hc1"></div>
+      <div class="hero-circle hc2"></div>
+      <div class="hero-circle hc3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow-1"></p>
+      <p class="hero-eyebrow" id="hero-eyebrow-2"></p>
+      <h1 class="hero-title" id="hero-title" style="display:none">Dulce Princesa</h1>
+      <div class="hero-title-img-wrap" id="hero-title-img-wrap" style="display:none">
+        <img id="hero-title-img" class="hero-title-img" alt="Dulce Princesa" fetchpriority="high" decoding="async">
+      </div>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+      <div class="hero-cta">
+        <button type="button" class="btn-primary" data-accion="scrollToSection" data-arg="productos">Ver productos</button>
+        <button type="button" class="btn-outline" data-accion="scrollToSection" data-arg="contacto">Contactarnos</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FECHA ESPECIAL: ilustración festiva (solo se ve si hay una fecha activa) -->
+<section class="festividad-deco" id="festividad-deco" style="display:none" aria-label="Fecha especial">
+  <img id="festividad-img" src="" alt="" width="480" height="300" loading="lazy">
+  <h2 class="festividad-titulo" id="festividad-titulo"></h2>
+  <p class="festividad-frase" id="festividad-frase"></p>
+</section>
+
+<!-- VIDEOS: entre el título principal y Nosotros (solo se ve si hay videos en esta posición) -->
+<section class="videos-section" id="videos-hero" data-pos="hero" style="display:none">
+  <div class="container"><div class="videos-grid"></div></div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="about-img-placeholder">
+          <img src="img/logo.png" alt="Dulce Princesa" class="about-img" loading="lazy" decoding="async">
+          <p id="nosotros-slogan"></p>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div class="about-text">
+        <p class="section-label" id="nosotros-label"></p>
+        <h2 class="section-title" id="nosotros-titulo"></h2>
+        <div class="divider"></div>
+        <!-- Los párrafos se generan desde config.js → nosotros.parrafos -->
+        <div id="nosotros-parrafos"></div>
+        <!-- Los stats se generan desde config.js → nosotros.stats -->
+        <div id="nosotros-stats"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS: entre Nosotros y Productos (solo se ve si hay videos en esta posición) -->
+<section class="videos-section" id="videos-nosotros" data-pos="nosotros" style="display:none">
+  <div class="container"><div class="videos-grid"></div></div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="productos-section">
+  <div class="container">
+    <div class="productos-header">
+      <div>
+        <p class="section-label" id="productos-label"></p>
+        <h2 class="section-title" id="productos-titulo"></h2>
+      </div>
+    </div>
+    <!-- CARRUSEL DE CATEGORÍAS: al tocar una, lleva a esa categoría -->
+    <div class="cat-nav" id="cat-nav" style="display:none">
+      <button type="button" class="cat-nav-flecha prev" data-accion="moverCatNav" data-arg="-1" aria-label="Ver categorías anteriores">‹</button>
+      <div class="cat-nav-scroll" id="cat-nav-scroll">
+        <div class="cat-nav-track" id="cat-nav-track"></div>
+      </div>
+      <button type="button" class="cat-nav-flecha next" data-accion="moverCatNav" data-arg="1" aria-label="Ver más categorías">›</button>
+    </div>
+    <div id="carrousels-container">
+      <div id="carrusel-loading" class="carrusel-loading" role="status" aria-label="Cargando productos">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS: entre Productos y Contacto (solo se ve si hay videos en esta posición) -->
+<section class="videos-section" id="videos-productos" data-pos="productos" style="display:none">
+  <div class="container"><div class="videos-grid"></div></div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto-section">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="contacto-info">
+        <p class="section-label" id="contacto-label"></p>
+        <h2 class="section-title" id="contacto-titulo"></h2>
+        <div class="divider"></div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div>
+            <h4>WhatsApp</h4>
+            <a id="contacto-wa-link" href="#" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <h4>Instagram</h4>
+            <a id="contacto-ig-link" href="#" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <div class="social-strip">
+          <a class="social-btn" id="contacto-social-ig" href="#" target="_blank" rel="noopener">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke="var(--principal)" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a class="social-btn" id="contacto-social-wa" href="#" target="_blank" rel="noopener">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="var(--principal)" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="contacto-cta">
+        <h3 id="contacto-cta-titulo"></h3>
+        <p id="contacto-cta-p"></p>
+        <a class="whatsapp-btn" id="contacto-cta-btn" href="#" target="_blank" rel="noopener">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          <span id="contacto-cta-btn-texto"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS: al final, antes del pie de página (solo se ve si hay videos en esta posición) -->
+<section class="videos-section" id="videos-final" data-pos="final" style="display:none">
+  <div class="container"><div class="videos-grid"></div></div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo" id="footer-logo">Dulce <span>Princesa</span></div>
+  <div class="footer-tagline" id="footer-tagline"></div>
+  <div class="footer-social">
+    <a class="footer-icon" id="footer-ig-link" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a class="footer-icon" id="footer-wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="var(--fondo)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    </a>
+  </div>
+  <p class="footer-copy" id="footer-copy"></p>
+</footer>
+
+<!-- MODAL PRODUCTO -->
+<div class="modal-overlay" id="modal" data-accion="cerrarModalFuera" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" data-accion="cerrarModalProducto" aria-label="Cerrar">✕</button>
+    <div class="modal-admin-actions" id="modal-admin-actions"></div>
+    <div class="modal-img" id="modal-img"></div>
+    <div class="modal-body">
+      <p class="modal-tipo" id="modal-tipo"></p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-divider"></div>
+      <p class="modal-precio" id="modal-precio"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-btns">
+        <button type="button" class="btn-primary modal-btn-carrito" id="modal-add-cart" data-accion="agregarProductoAbierto">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          Añadir al carrito
+        </button>
+        <a class="whatsapp-btn modal-btn-wa" id="modal-wa" href="#" target="_blank" rel="noopener">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay" data-accion="cerrarBuscadorFuera" aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Buscar productos">
+    <div class="search-header">
+      <div class="search-input-wrap">
+        <svg aria-hidden="true" focusable="false" class="search-icon-input" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscá un producto…"
+          data-entrada="onSearchInput"
+          aria-label="Buscar productos"
+          autocomplete="off"
+        >
+        <button type="button" class="search-close-btn" data-accion="cerrarBuscador" aria-label="Cerrar buscador">✕</button>
+      </div>
+      <div class="search-count" id="search-count" aria-live="polite"></div>
+    </div>
+    <div class="search-results" id="search-results"></div>
+    <div class="search-empty" id="search-empty" style="display:none">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="1.3"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/><line x1="8" y1="8" x2="14" y2="14"/><line x1="14" y1="8" x2="8" y2="14"/></svg>
+      <p>No encontramos resultados para <span class="search-empty-term"></span></p>
+      <p class="search-empty-hint">Intentá con otra palabra clave</p>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" data-accion="cerrarCarritoFuera" aria-hidden="true">
+  <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-titulo">
+    <div class="cart-header">
+      <h3 id="cart-titulo">Tu Pedido</h3>
+      <button type="button" class="search-close-btn cart-close" data-accion="toggleCarrito" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cart-total-price">$0</span></div>
+      <button type="button" class="whatsapp-btn cart-btn-pedido" data-accion="enviarPedidoWa">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        Hacer pedido
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+<!-- DOCK FLOTANTE MOBILE -->
+<nav class="mobile-dock" id="mobile-dock" aria-label="Accesos rápidos">
+  <button type="button" class="mobile-dock-item" data-accion="abrirBuscador" title="Buscar" aria-label="Buscar">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+  </button>
+  <button type="button" class="mobile-dock-item" data-accion="toggleCarrito" title="Carrito" aria-label="Carrito">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    <span class="mobile-dock-badge" id="dock-cart-count">0</span>
+  </button>
+  <a class="mobile-dock-item dock-wa" id="dock-wa-link" href="#" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.12 1.527 5.849L.057 23.5l5.797-1.52A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.792 9.792 0 0 1-5.054-1.404l-.362-.215-3.44.902.919-3.357-.236-.376A9.794 9.794 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+  </a>
+  <a class="mobile-dock-item" id="dock-ig-link" href="#" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  </a>
+</nav>
+
+<noscript><p class="sin-js">Para ver el catálogo completo activá JavaScript en tu navegador.</p></noscript>
+</body>
+</html>
